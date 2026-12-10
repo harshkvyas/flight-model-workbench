@@ -1,0 +1,27 @@
+{
+  "description": "Synthetic inputs for a teaching model. No values identify a physical vehicle or installed components.",
+  "engine": {
+    "peakShaftKW": 75
+  },
+  "liftFan": {
+    "points": [
+      { "dcKW": 12, "thrustN": 420 },
+      { "dcKW": 18, "thrustN": 565 }
+    ]
+  },
+  "aftFan": {
+    "points": [
+      { "dcKW": 8, "thrustN": 150 },
+      { "dcKW": 12, "thrustN": 205 }
+    ]
+  },
+  "layout": {
+    "frontFanX": 1.3,
+    "rearFanX": 3.7,
+    "aftFanX": 4.4,
+    "frontFanZ": 0.45,
+    "rearFanZ": 0.45,
+    "aftFanZ": 0.48,
+    "wheelbaseM": 2.9
+  }
+}

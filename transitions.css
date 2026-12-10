@@ -1,0 +1,73 @@
+.transition-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:19px 30px;background:var(--nav);color:#dae5e4;font-size:12px}
+.transition-header a:hover{text-decoration:underline}
+main{max-width:1550px}
+.transition-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;margin-top:25px;align-items:start}
+.controls{padding:21px;position:sticky;top:15px;max-height:calc(100vh - 30px);overflow:auto}
+.controls h2{margin-bottom:19px}
+.controls .field{margin:15px 0;font-size:11px}
+.controls input[type=number]{font-size:13px}
+.controls details{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.controls summary{font-size:12px;cursor:pointer}
+.controls .checkline{margin:18px 0}
+.controls>.micro{margin-top:18px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.results-stack{min-width:0;display:grid;gap:18px}
+.run-heading{display:flex;justify-content:space-between;gap:15px;align-items:center}
+.run-heading h2{font-size:18px}
+.run-heading .eyebrow{margin:0 0 5px}
+.run-detail{font-size:12px;line-height:1.7}
+.transition-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.transition-metrics>div{padding:15px;background:white}
+.transition-metrics span{font-size:9px;color:var(--muted);display:block}
+.transition-metrics strong{font-size:20px;font-weight:550;display:block;margin-top:6px}
+.replay-panel{padding:20px}
+.replay-panel .section-heading{margin:0}
+.replay-panel .section-heading span{font:12px ui-monospace,monospace}
+#transition-scene{display:block;width:100%;height:310px;border:1px solid var(--line);border-radius:6px;background:#f4f7f3;margin:15px 0 8px}
+.replay-controls{display:flex;align-items:center;gap:15px;margin:18px 0}
+.replay-controls label{font-size:11px}
+.scrub-label{display:flex;gap:10px;align-items:center;flex:1;min-width:0}
+.scrub-label input{min-width:0;width:100%;accent-color:var(--orange)}
+.replay-controls select{border:1px solid var(--line);background:white;padding:6px;border-radius:4px;margin-left:6px}
+caption{text-align:left;padding:10px;font-size:10px;color:var(--muted)}
+.contact-table{min-width:650px}
+td.contact-name{font-weight:700}
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.chart-card{background:white;border:1px solid var(--line);border-radius:6px;padding:17px;min-width:0}
+.chart-card h3{font-size:13px;margin-bottom:8px}
+.chart-card svg{display:block;width:100%;height:auto}
+.chart-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:9px;margin-top:6px}
+.chart-legend span:before{content:'';display:inline-block;width:13px;height:3px;background:var(--series);margin-right:5px;vertical-align:middle}
+.event-list{padding-left:20px;font-size:12px;max-height:260px;overflow:auto;margin-bottom:0}
+.event-list li{padding:5px 0;color:#566966}
+.event-list time{font-family:ui-monospace,monospace;color:var(--ink);margin-right:8px}
+.results-stack details summary{cursor:pointer;font-size:13px}
+.results-stack details ul{font-size:12px;line-height:1.8;color:var(--muted);padding-left:20px}
+.results-stack details a{text-decoration:underline;font-size:12px}
+.busy{opacity:.6}
+.field-hint{font-size:9px;color:var(--muted);font-weight:400}
+.zero-contact{color:#9c6132}
+.loaded-contact{color:#257b66}
+
+@media(max-width:1100px){.transition-layout{grid-template-columns:240px minmax(0,1fr);gap:16px}
+.chart-grid{grid-template-columns:1fr}
+.transition-metrics{grid-template-columns:1fr 1fr}
+.controls{padding:17px}}
+
+@media(max-width:760px){.transition-header{padding:16px 18px;flex-wrap:wrap;font-size:10px}
+.transition-layout{grid-template-columns:1fr}
+.controls{position:static;max-height:none}
+.controls #primary-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
+.controls #advanced-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
+.controls .field{min-width:0}
+.controls input{width:100%}
+.controls .checkline input{width:auto}
+.run-heading{align-items:flex-start}
+.run-heading h2{font-size:16px}
+#transition-scene{height:280px}
+.replay-panel{padding:12px}
+.replay-controls{gap:8px}
+.replay-controls .button{padding:8px}
+.transition-metrics strong{font-size:18px}
+.panel{min-width:0}
+.chart-card{padding:12px}}

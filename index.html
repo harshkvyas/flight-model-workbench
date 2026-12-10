@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#182c34"><title>Flight Model Workbench</title><link rel="stylesheet" href="workbench.css"><link rel="stylesheet" href="transitions.css"></head>
+<body>
+<header class="transition-header"><strong>Flight Model Workbench</strong><a href="README.md">Model and assumptions ↗</a></header>
+<main>
+  <div class="page-heading"><div><h1>Road and air transitions</h1><p class="lede">Watch each tire unload, lose contact, and touch down. Inspect the forces and moments behind the motion.</p></div></div>
+  <div class="notice compact"><strong>Simulation with synthetic inputs.</strong><p>Landing starts at a specified height and velocity. In the lift-rig case, an external fixture applies force separately from the modeled fans.</p></div>
+  <div class="transition-layout">
+    <aside class="panel controls">
+      <h2>Set up a run</h2>
+      <form id="transition-form">
+        <label class="field">Scenario<select id="scenario" aria-describedby="scenario-note"></select></label>
+        <p id="scenario-note" class="micro"></p>
+        <div id="primary-fields"></div>
+        <details><summary>Mass properties, tires & aero assumptions</summary><div id="advanced-fields"></div></details>
+        <label class="checkline"><input id="doors-open" type="checkbox" checked> Lift-fan covers open</label>
+        <div class="actions"><button class="button primary" id="run-button" type="submit">Run simulation</button><button class="button outline" id="reset-button" type="button">Reset case</button></div>
+      </form>
+      <p class="micro">The model recalculates static suspension preload as mass and center of gravity change.</p>
+    </aside>
+    <div class="results-stack">
+      <div id="run-error" class="notice error" role="alert" hidden></div>
+      <div class="run-heading"><div><p class="eyebrow">RUN OUTCOME</p><h2 id="run-status" role="status" aria-live="polite">Loading reference hardware…</h2></div><div class="actions"><button id="export-json" class="button outline" disabled>JSON</button><button id="export-csv" class="button outline" disabled>CSV</button></div></div>
+      <p id="run-detail" class="run-detail">Results will appear after the numerical run.</p>
+      <div id="metrics" class="transition-metrics"></div>
+      <section class="panel replay-panel" aria-label="Transition replay">
+        <div class="section-heading"><h2 id="contact-phase">Four contact patches</h2><span id="sample-time">0.00 s</span></div>
+        <canvas id="transition-scene" width="1000" height="310" aria-label="Schematic side and front views of the simulated attitude, wheel contacts and vertical forces"></canvas>
+        <p class="micro">CG-following schematic; body shape is illustrative. Green arrows: tire normal forces. Blue: fans. Orange: weight. Magenta: external rig. Arrow lengths are scaled for readability.</p>
+        <p id="motion-readout" class="micro"></p>
+        <div class="replay-controls"><button id="play" class="button outline" disabled>Play</button><label class="scrub-label">Time<input id="scrub" type="range" min="0" max="0" step="1" value="0" disabled></label><label>Speed<select id="play-speed"><option value=".25">¼×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
+        <div class="table-wrap"><table class="contact-table"><caption>Individual tire contacts at the selected instant</caption><thead><tr><th>Tire</th><th>State</th><th>Normal</th><th>Forward</th><th>Lateral</th><th>Compression</th><th>Grip used</th><th>Wheel</th></tr></thead><tbody id="contact-rows"></tbody></table></div>
+      </section>
+      <div id="charts" class="chart-grid"></div>
+      <section class="panel"><h2>Force and moment ledger</h2><p class="micro">Forces: ground-fixed X forward, Y left, Z up. Moments: body axes; +Mx raises the left side, +My pitches nose down, +Mz yaws left. Attitude plots show pitch positive nose up.</p><div class="table-wrap"><table><caption>Loads at the selected instant</caption><thead><tr><th>Source</th><th>Fx (N)</th><th>Fy (N)</th><th>Fz (N)</th><th>Mx (Nm)</th><th>My (Nm)</th><th>Mz (Nm)</th></tr></thead><tbody id="force-rows"></tbody></table></div></section>
+      <section class="panel"><h2>Transition events</h2><p class="micro">Wheel events use a 1 N load threshold. Phase changes require 50 ms persistence; event times are resolved at the integration step.</p><ol id="events" class="event-list"></ol></section>
+      <details class="panel"><summary>What this model includes—and still needs</summary><ul id="limitations"></ul><p><a href="README.md">Read equations, input provenance, test coverage, and limits ↗</a></p></details>
+    </div>
+  </div>
+</main>
+<script type="module" src="transitions.mjs"></script>
+</body></html>
