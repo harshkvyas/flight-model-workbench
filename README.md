@@ -2,6 +2,8 @@
 
 A standalone browser simulator for road contact, applied lift and touchdown. Set initial conditions, run a six-axis model and replay the result with individual tire loads, force and moment breakdowns, and power traces.
 
+[Try the live demo](https://harshkapilvyas-portfolio.vercel.app/engineering/flight-model-workbench/index.html)
+
 ## Run locally
 
 Use Python 3 to serve the static files over HTTP. The browser runs the entire model in a Web Worker.
